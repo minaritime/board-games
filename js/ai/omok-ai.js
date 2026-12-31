@@ -3,11 +3,13 @@ import { CELLS, P } from '../games/omok.js';
 
 const WIN = 100000;
 // guard: 아직 급하지 않은 상대 모양을 미리 막으려는 정도. 낮을수록 눈앞의 셋·넷이 생긴 뒤에야 막는다.
+// missFour·missThree: 상대의 넷·셋을 못 보고 지나칠 확률. 판이 복잡해질수록 이 값에 가까워지고 초반에는 드물다.
+const BUSY_AT = 24;
 const LEVELS = [
-  { depth: 0, width: 14, time: 200, noise: 200, vcf: 0, miss: 0.6, guard: 0 },
-  { depth: 0, width: 10, time: 200, noise: 70, vcf: 0, miss: 0.3, guard: 0 },
-  { depth: 0, width: 10, time: 200, noise: 35, vcf: 0, miss: 0.08, guard: 0.35 },
-  { depth: 16, width: 16, time: 3000, noise: 0, vcf: 14, miss: 0, guard: 1 },
+  { depth: 0, width: 14, time: 200, noise: 260, vcf: 0, missFour: 0.5, missThree: 0.8, guard: 0 },
+  { depth: 0, width: 10, time: 200, noise: 150, vcf: 0, missFour: 0, missThree: 0.55, guard: 0 },
+  { depth: 0, width: 10, time: 200, noise: 35, vcf: 0, missFour: 0, missThree: 0.04, guard: 0.5 },
+  { depth: 16, width: 16, time: 3000, noise: 0, vcf: 14, missFour: 0, missThree: 0, guard: 1 },
 ];
 const INDEX = new Int16Array(625).fill(-1);
 CELLS.forEach((c, i) => { INDEX[c] = i; });
@@ -199,8 +201,10 @@ export function chooseOmok(game, levelNo, config, timeScale = 1) {
   const side = game.turn;
   const s = se.scan(side);
   if (s.win) return INDEX[s.win];
-  const isBlind = Math.random() < level.miss;
-  if (s.block && !isBlind && !game.forbidden(side, s.block)) return INDEX[s.block];
+  const busy = Math.min(1, game.count / BUSY_AT);
+  const seesFour = Math.random() >= level.missFour * busy;
+  if (s.block && seesFour && !game.forbidden(side, s.block)) return INDEX[s.block];
+  const isBlind = Math.random() < level.missThree * busy;
   if (s.open4 && !isBlind) return INDEX[s.open4];
   if (isBlind) s.urgent = false;
   let list = se.candidates(s, level.width + 6);
