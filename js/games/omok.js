@@ -1,4 +1,4 @@
-// 오목 규칙: 15줄, 정확히 다섯이면 승리(여섯 이상은 승리 아님), 흑백 모두 쌍삼 금지.
+// 오목 규칙: 15줄, 정확히 다섯이면 승리(여섯 이상은 승리 아님), 쌍삼은 흑만 금지.
 export const SIZE = 15;
 const STRIDE = 25; // 바깥으로 5칸씩 벽을 둔다.
 const PAD = 5;
@@ -125,7 +125,9 @@ export class Omok {
     return best | (fours << 4) | (threes << 8);
   }
 
+  /** 흑의 쌍삼 자리인가. 백은 금수가 없다. */
   forbidden(side, c) {
+    if (side !== 0) return false;
     const s = this.strength(side, c);
     return (s & 15) !== P.FIVE && s >> 8 >= 2;
   }

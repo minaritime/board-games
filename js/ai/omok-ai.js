@@ -63,15 +63,19 @@ class Searcher {
       if (mp === P.FIVE) { out.win = c; return out; }
       const tp = theirs & 15;
       if (tp === P.FIVE) { if (out.block) out.block2 = c; else out.block = c; }
-      if (mine >> 8 >= 2) continue; // 쌍삼 금지
+      const myDouble = mine >> 8 >= 2;
+      const opDouble = theirs >> 8 >= 2;
+      if (myDouble && side === 0) continue; // 흑은 쌍삼 금지
       const myFours = (mine >> 4) & 15;
       const opFours = (theirs >> 4) & 15;
       if (mp === P.OPEN4 || myFours >= 2) out.open4 = c;
-      const opThreat = (tp === P.OPEN4 || opFours >= 2) && theirs >> 8 < 2;
+      const opThreat = (tp === P.OPEN4 || opFours >= 2) && !(opDouble && opp === 0);
       if (opThreat) out.urgent = true;
       let score = mv * 1.15 + ov;
       if (myFours && mine >> 8) score += 300;
       if (opFours && theirs >> 8 === 1) score += 150;
+      if (myDouble) score += 200;
+      if (opDouble && opp === 1) score += 120;
       out.moves.push({ c, score, four: myFours > 0, stop: tp >= P.FOUR });
     }
     return out;
