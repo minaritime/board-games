@@ -3,9 +3,9 @@ import { KOMI, PASS } from '../games/baduk.js';
 import { GoBoard, patternAt } from './go-board.js';
 
 const LEVELS = [
-  { playouts: 60, time: 2000, ladder: false, loose: 0.28 },
+  { playouts: 20, time: 2000, ladder: false, loose: 0.7, spread: 25 },
+  { playouts: 60, time: 2000, ladder: false, loose: 0.3, spread: 10 },
   { playouts: 500, time: 4000, ladder: false, loose: 0 },
-  { playouts: 1e9, time: 1500, ladder: true, loose: 0 },
   { playouts: 1e9, time: 4500, ladder: true, loose: 0 },
 ];
 const EXPAND_AT = 6;
@@ -426,7 +426,7 @@ export function mergeBaduk(game, levelNo, parts) {
   if (!list.length) return PASS;
   const top = list[0];
   if (levelNo >= 2 && game.count > game.size * game.size * 0.35 && top.v > 200 && top.w / top.v < RESIGN) return 'resign';
-  if (LEVELS[levelNo].loose && Math.random() < LEVELS[levelNo].loose) return list[Math.min(list.length - 1, 1 + rand(5))].m;
+  if (LEVELS[levelNo].loose && Math.random() < LEVELS[levelNo].loose) return list[Math.min(list.length - 1, 1 + rand(LEVELS[levelNo].spread))].m;
   return top.m;
 }
 

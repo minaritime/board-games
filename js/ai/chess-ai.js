@@ -2,9 +2,9 @@ import { from, promo, to } from '../games/chess.js';
 import { decide } from './search.js';
 
 const LEVELS = [
-  { scoreDepth: 1, noise: 130, quiesce: false },
-  { scoreDepth: 2, noise: 35, quiesce: true },
-  { depth: 5, time: 1200, quiesce: true },
+  { scoreDepth: 1, noise: 220, slip: 0.35, quiesce: false },
+  { scoreDepth: 1, noise: 90, slip: 0.08, quiesce: false },
+  { scoreDepth: 2, noise: 45, slip: 0.02, quiesce: true },
   { depth: 40, time: 3500, quiesce: true },
 ];
 
@@ -45,7 +45,7 @@ function fromBook(game, moves) {
 
 export function chooseChess(game, levelNo, config, timeScale = 1, moves = []) {
   const level = LEVELS[levelNo];
-  if (levelNo > 0 && !config.fen) {
+  if (levelNo > 1 && !config.fen) {
     const booked = fromBook(game, moves);
     if (booked) return booked;
   }

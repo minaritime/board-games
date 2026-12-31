@@ -2,10 +2,10 @@
 import { BOARD, MAX_SPEED, RADIUS } from '../games/alkkagi.js';
 
 const LEVELS = [
-  { angle: 0.085, power: 0.2, offsets: [0], powers: [0.6, 0.9], checks: 0, reply: 0, time: 300 },
-  { angle: 0.034, power: 0.1, offsets: [-0.5, 0, 0.5], powers: [0.5, 0.75, 1], checks: 2, reply: 0, time: 700 },
-  { angle: 0.013, power: 0.05, offsets: [-0.8, -0.4, 0, 0.4, 0.8], powers: [0.4, 0.55, 0.7, 0.85, 1], checks: 4, reply: 0, time: 1200 },
-  { angle: 0.004, power: 0.015, offsets: [-1.2, -0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9, 1.2], powers: [0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 1], checks: 5, reply: 6, time: 3000 },
+  { angle: 0.17, power: 0.3, offsets: [0], powers: [0.6, 0.9], checks: 0, reply: 0, time: 300 },
+  { angle: 0.085, power: 0.2, offsets: [-0.5, 0, 0.5], powers: [0.5, 0.75, 1], checks: 2, reply: 0, time: 700 },
+  { angle: 0.036, power: 0.1, offsets: [-0.8, -0.4, 0, 0.4, 0.8], powers: [0.4, 0.55, 0.7, 0.85, 1], checks: 4, reply: 0, time: 1200 },
+  { angle: 0.011, power: 0.04, offsets: [-1.2, -0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9, 1.2], powers: [0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 1], checks: 5, reply: 6, time: 3000 },
 ];
 
 const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());

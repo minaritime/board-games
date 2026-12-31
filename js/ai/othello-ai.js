@@ -1,9 +1,9 @@
 import { decide } from './search.js';
 
 const LEVELS = [
-  { scoreDepth: 1, noise: 500, solve: 0 },
-  { scoreDepth: 2, noise: 130, solve: 0 },
-  { depth: 6, time: 1200, solve: 10 },
+  { scoreDepth: 1, noise: 900, slip: 0.4, solve: 0 },
+  { scoreDepth: 1, noise: 420, slip: 0.1, solve: 0 },
+  { scoreDepth: 2, noise: 150, slip: 0, solve: 0 },
   { depth: 60, time: 3500, solve: 60 },
 ];
 

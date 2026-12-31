@@ -3,9 +3,9 @@ import { CELLS, P } from '../games/omok.js';
 
 const WIN = 100000;
 const LEVELS = [
-  { depth: 0, width: 8, time: 200, noise: 60, vcf: 0, miss: 0.3 },
-  { depth: 2, width: 8, time: 500, noise: 14, vcf: 0, miss: 0 },
-  { depth: 6, width: 10, time: 1000, noise: 0, vcf: 6, miss: 0 },
+  { depth: 0, width: 14, time: 200, noise: 320, vcf: 0, miss: 0.7 },
+  { depth: 0, width: 10, time: 200, noise: 130, vcf: 0, miss: 0.35 },
+  { depth: 2, width: 8, time: 500, noise: 40, vcf: 0, miss: 0.08 },
   { depth: 16, width: 16, time: 3000, noise: 0, vcf: 14, miss: 0 },
 ];
 const INDEX = new Int16Array(625).fill(-1);

@@ -2,16 +2,16 @@ import { PASS } from '../games/janggi.js';
 import { decide, pickNoisy, Searcher } from './search.js';
 
 const LEVELS = [
-  { scoreDepth: 1, noise: 230, quiesce: false },
-  { scoreDepth: 2, noise: 60, quiesce: true },
-  { depth: 5, time: 1200, quiesce: true },
+  { scoreDepth: 1, noise: 380, slip: 0.35, quiesce: false },
+  { scoreDepth: 1, noise: 170, slip: 0.08, quiesce: false },
+  { scoreDepth: 2, noise: 75, slip: 0.02, quiesce: true },
   { depth: 40, time: 3500, quiesce: true },
 ];
 const OPENING_PLIES = 4;
 
 export function chooseJanggi(game, levelNo, config, timeScale = 1, moves = []) {
   const level = LEVELS[levelNo];
-  const options = { quiesce: level.quiesce, nullMove: true, reduce: true };
+  const options = { quiesce: level.quiesce, nullMove: true, reduce: true, pass: PASS };
   if (levelNo > 1 && moves.length < OPENING_PLIES) {
     const se = new Searcher(game, { time: 20000, options });
     return pickNoisy(se.scoreAll(3).filter((s) => s.m !== PASS), 14);

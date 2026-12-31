@@ -212,5 +212,11 @@ export function pickNoisy(scored, noise) {
 export function decide(pos, level, options) {
   const se = new Searcher(pos, { time: level.scoreDepth ? 20000 : level.time, options });
   if (!level.scoreDepth) return se.best(level.depth).move;
-  return pickNoisy(se.scoreAll(level.scoreDepth), level.noise);
+  const scored = se.scoreAll(level.scoreDepth);
+  // 사람처럼 가끔은 깊이 생각하지 않고 아무 데나 둔다.
+  if (Math.random() < (level.slip ?? 0)) {
+    const loose = scored.filter((s) => s.m !== options.pass);
+    if (loose.length) return loose[Math.floor(Math.random() * loose.length)].m;
+  }
+  return pickNoisy(scored, level.noise);
 }
