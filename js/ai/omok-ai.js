@@ -2,11 +2,12 @@
 import { CELLS, P } from '../games/omok.js';
 
 const WIN = 100000;
+// guard: 아직 급하지 않은 상대 모양을 미리 막으려는 정도. 낮을수록 눈앞의 셋·넷이 생긴 뒤에야 막는다.
 const LEVELS = [
-  { depth: 0, width: 14, time: 200, noise: 320, vcf: 0, miss: 0.7 },
-  { depth: 0, width: 10, time: 200, noise: 130, vcf: 0, miss: 0.35 },
-  { depth: 2, width: 8, time: 500, noise: 40, vcf: 0, miss: 0.08 },
-  { depth: 16, width: 16, time: 3000, noise: 0, vcf: 14, miss: 0 },
+  { depth: 0, width: 14, time: 200, noise: 200, vcf: 0, miss: 0.6, guard: 0 },
+  { depth: 0, width: 10, time: 200, noise: 70, vcf: 0, miss: 0.3, guard: 0 },
+  { depth: 0, width: 10, time: 200, noise: 35, vcf: 0, miss: 0.08, guard: 0.35 },
+  { depth: 16, width: 16, time: 3000, noise: 0, vcf: 14, miss: 0, guard: 1 },
 ];
 const INDEX = new Int16Array(625).fill(-1);
 CELLS.forEach((c, i) => { INDEX[c] = i; });
@@ -71,11 +72,12 @@ class Searcher {
       if (mp === P.OPEN4 || myFours >= 2) out.open4 = c;
       const opThreat = (tp === P.OPEN4 || opFours >= 2) && !(opDouble && opp === 0);
       if (opThreat) out.urgent = true;
-      let score = mv * 1.15 + ov;
+      const guard = tp === P.OPEN4 ? 1 : this.level.guard;
+      let score = mv * 1.15 + ov * guard;
       if (myFours && mine >> 8) score += 300;
-      if (opFours && theirs >> 8 === 1) score += 150;
+      if (opFours && theirs >> 8 === 1) score += guard * 150;
       if (myDouble) score += 200;
-      if (opDouble && opp === 1) score += 120;
+      if (opDouble && opp === 1) score += guard * 120;
       out.moves.push({ c, score, four: myFours > 0, stop: tp >= P.FOUR });
     }
     return out;
